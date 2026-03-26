@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quitanda Artesanal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #2d5a27;
+      --green-mid: #4a8c3f;
+      --green-light: #9fee13;
+      --amber: #ffebb8;
+      --cream: #fdf6e3;
+      --brown: #5c3d1e;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: #222; line-height: 1.7; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #6dbf5a 100%);
+      color: #fff; text-align: center; padding: 72px 24px 56px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; line-height: 1.2;
+      max-width: 760px; margin: 0 auto 20px; text-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .hero p { font-size: clamp(1rem, 2.5vw, 1.2rem); font-weight: 300; max-width: 560px; margin: 0 auto 32px; opacity: .92; }
+    .hero img { max-width: 100%; width: 760px; border-radius: 12px; box-shadow: 0 16px 48px rgba(0,0,0,.35); margin-top: 8px; }
+
+    /* PRICE BANNER */
+    .price-banner { background: var(--brown); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 24px; }
+    .price-banner img { max-width: 720px; width: 100%; border-radius: 8px; }
+
+    /* SECTIONS */
+    .section { max-width: 820px; margin: 0 auto; padding: 56px 24px; }
+    .section h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3.5vw, 2rem); color: var(--green-dark); margin-bottom: 20px; }
+    .section p { margin-bottom: 14px; font-size: 1.05rem; }
+
+    /* CHECKLIST */
+    .checklist { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 24px; margin-top: 8px; }
+    .checklist li { display: flex; align-items: center; gap: 10px; font-size: 1rem; padding: 8px 0; border-bottom: 1px solid rgba(74,140,63,.18); }
+    .checklist li::before {
+      content: "✓"; flex-shrink: 0; width: 24px; height: 24px;
+      background: var(--green-mid); color: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700;
+    }
+
+    /* FEATURES */
+    .feature { display: flex; align-items: center; gap: 36px; padding: 48px 24px; max-width: 820px; margin: 0 auto; }
+    .feature:nth-child(even) { flex-direction: row-reverse; }
+    .feature img { width: 180px; flex-shrink: 0; border-radius: 10px; }
+    .feature-text h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-dark); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .04em; }
+    @media (max-width: 600px) {
+      .feature, .feature:nth-child(even) { flex-direction: column; text-align: center; }
+      .feature img { width: 140px; }
+    }
+
+    /* HIGHLIGHT */
+    .highlight-box { background: var(--green-dark); color: #fff; border-radius: 14px; padding: 40px 36px; max-width: 820px; margin: 0 auto 48px; text-align: center; }
+    .highlight-box .accent { color: var(--amber); font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .highlight-box .green-text { color: var(--green-light); font-size: 1.05rem; }
+
+    /* CTA BUTTON */
+    .btn-cta {
+      display: inline-block; background: linear-gradient(135deg, #f5a623, #e8830a);
+      color: #fff; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 1.1rem;
+      padding: 16px 48px; border-radius: 50px; text-decoration: none; letter-spacing: .03em;
+      box-shadow: 0 6px 24px rgba(232,131,10,.45); transition: transform .2s, box-shadow .2s;
+    }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,131,10,.55); }
+
+    /* PRICING */
+    .pricing-section { background: var(--green-dark); color: #fff; padding: 64px 24px; text-align: center; }
+    .pricing-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: 8px; }
+    .price-tag { font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; color: var(--green-light); font-family: 'Playfair Display', serif; margin: 16px 0; line-height: 1; }
+    .price-tag span { font-size: .4em; vertical-align: middle; }
+    .pricing-sub { opacity: .85; margin-bottom: 32px; font-size: 1.05rem; }
+    .pricing-items { list-style: none; display: inline-flex; flex-direction: column; gap: 10px; margin-bottom: 36px; text-align: left; }
+    .pricing-items li { display: flex; gap: 10px; align-items: center; }
+    .pricing-items li::before {
+      content: "✓"; background: var(--green-light); color: var(--green-dark);
+      width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: .7rem; font-weight: 900; flex-shrink: 0;
+    }
+    .pricing-section img { max-width: 580px; width: 100%; margin: 24px auto 0; display: block; border-radius: 10px; }
+
+    /* FAQ */
+    .faq-section { max-width: 820px; margin: 0 auto; padding: 64px 24px; }
+    .faq-section h2 { font-family: 'Playfair Display', serif; color: var(--green-dark); font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 36px; text-align: center; }
+    .faq-item { border-bottom: 1px solid #d4c9a8; padding: 20px 0; }
+    .faq-item h3 { color: var(--green-dark); font-size: 1.05rem; margin-bottom: 8px; }
+
+    /* GUARANTEE */
+    .guarantee { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 48px 24px; text-align: center; background: #f0f7ec; border-top: 4px solid var(--green-mid); }
+    .guarantee img { width: 120px; }
+    .guarantee h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); }
+    .guarantee p { max-width: 500px; font-size: 1rem; color: #555; }
+
+    /* FOOTER */
+    footer { background: var(--brown); color: rgba(255,255,255,.65); text-align: center; padding: 24px; font-size: .85rem; }
+    footer a { color: rgba(255,255,255,.75); text-decoration: underline; }
+
+    .divider { width: 60px; height: 4px; background: var(--green-mid); border-radius: 2px; margin: 16px auto 0; }
+    .band { background: #f0f7ec; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Quitanda Caseira: Aprenda a cortar, processar, armazenar e embalar legumes frescos e congelados</h1>
+    <p>A melhor forma de fazer a sua própria quitanda caseira para consumo próprio ou para vender</p>
+    <img src="https://quitanda.institutoedunova.org/wp-content/uploads/2023/11/banner.jpg" alt="Quitanda Caseira" />
+  </section>
+
+  <!-- PRICE BANNER -->
+  <div class="price-banner">
+    <img src="https://quitanda.institutoedunova.org/wp-content/uploads/2023/11/bpreco.png" alt="Preço especial" />
+    <a class="btn-cta" href="https://edunovaead.mycartpanda.com/ckt/vAz9vW">Liberar Guia Completo</a>
+  </div>
+
+  <!-- VANTAGENS -->
+  <section class="section">
+    <h2>Vantagens em fazer sua quitanda caseira</h2>
+    <div class="divider"></div>
+    <p style="margin-top:24px">Neste super guia você vai aprender a fazer mais de <strong>25 tipos de legumes</strong> congelados e frescos. Veja um pouco do que você vai aprender:</p>
+    <ul class="checklist" style="margin-top:24px">
+      <li>Preparação</li>
+      <li>Cortes</li>
+      <li>Armazenamento</li>
+      <li>Tipos de legumes</li>
+      <li>Produtos mais procurados</li>
+      <li>Conservação</li>
+      <li>Validade</li>
+      <li>E muito mais...</li>
+    </ul>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="band">
+    <section class="section">
+      <h2>Um pouco do que você terá acesso...</h2>
+      <div class="divider"></div>
+    </section>
+
+    <div class="feature">
+      <img src="https://quitanda.institutoedunova.org/wp-content/uploads/elementor/thumbs/01-qf3c6re8urwi6sn2ohk8h5c0e5moo91by7ox7r33no.png" alt="Preparação inicial" />
+      <div class="feature-text">
+        <h3>Preparação Inicial</h3>
+        <p>Antes de iniciar o processo de corte e congelamento, é fundamental escolher legumes frescos e de qualidade. Aqui você vai aprender tudo antes de começar a produzir a sua própria quitanda caseira.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <img src="https://quitanda.institutoedunova.org/wp-content/uploads/elementor/thumbs/02-qf3c6sc31lxsielpizyv1n3gzji1vy52accep11phg.png" alt="Conservação" />
+      <div class="feature-text">
+        <h3>Conservação e Armazenagem</h3>
+        <p>Agora, é hora de garantir que esses ingredientes preciosos permaneçam frescos e saborosos durante todo o seu período de armazenamento. Descubra como conservar e armazenar legumes cortados e congelados da maneira mais eficaz possível.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <img src="https://quitanda.institutoedunova.org/wp-content/uploads/elementor/thumbs/03-qf3c6t9x8fz2u0kcdidhm4uxkxdf3n8smgzw6b0bb8.png" alt="Rotulagem" />
+      <div class="feature-text">
+        <h3>Rotulagem e Validade</h3>
+        <p>Aprenda a maximizar a vida útil dos seus legumes cortados e congelados, tornando sua jornada na quitanda caseira ainda mais saborosa e prática.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTA COMPLETA -->
+  <section class="section">
+    <h2>Veja o que você vai aprender no guia Quitanda Caseira</h2>
+    <div class="divider"></div>
+    <ul class="checklist" style="margin-top:28px">
+      <li>Preparação inicial</li>
+      <li>Modo de preparo</li>
+      <li>Ingredientes</li>
+      <li>Branqueamento</li>
+      <li>Mistura</li>
+      <li>Cortes e técnicas de cortes</li>
+      <li>Resfriamento e secagem</li>
+      <li>Armazenamento</li>
+      <li>Rotulagem adequada</li>
+      <li>Embalagem</li>
+      <li>Divulgação</li>
+      <li>Legumes mais procurados</li>
+      <li>Validade</li>
+      <li>Acesso vitalício</li>
+    </ul>
+  </section>
+
+  <!-- HIGHLIGHT -->
+  <div style="padding:0 24px 48px">
+    <div class="highlight-box">
+      <p class="accent">Você não precisa mais quebrar a cabeça ou perder tempo!</p>
+      <p class="green-text">Você aprenderá sem mistérios como fazer sua quitanda caseira com legumes frescos e congelados para uso próprio ou para vender.</p>
+    </div>
+  </div>
+
+  <!-- BANNER 2 + CTA -->
+  <section class="section" style="text-align:center;padding-top:0">
+    <img src="https://quitanda.institutoedunova.org/wp-content/uploads/2023/11/banner-2.png" alt="Quitanda Caseira" style="max-width:100%;border-radius:10px;margin-bottom:28px" />
+    <br/>
+    <a class="btn-cta" href="https://edunovaead.mycartpanda.com/ckt/vAz9vW">Liberar Guia Completo</a>
+  </section>
+
+  <!-- RECAPITULANDO -->
+  <div class="band">
+    <section class="section">
+      <h2>Recapitulando o que você vai levar</h2>
+      <div class="divider"></div>
+      <ul class="checklist" style="margin-top:28px;grid-template-columns:1fr">
+        <li>Quitanda Caseira – Guia completo de como fazer legumes cortados e congelados</li>
+        <li>Acesso vitalício</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <h2>Garanta tudo isso por apenas</h2>
+    <div class="price-tag"><span>R$</span> 10</div>
+    <p class="pricing-sub">Pagamento único · Sem pegadinhas · Acesso vitalício</p>
+    <ul class="pricing-items">
+      <li>Quitanda Caseira – Guia completo de legumes cortados e congelados</li>
+      <li>Acesso imediato após o pagamento</li>
+      <li>Pagamento único</li>
+      <li>Acesso vitalício</li>
+    </ul>
+    <a class="btn-cta" href="https://edunovaead.mycartpanda.com/ckt/vAz9vW">Liberar Guia Completo</a>
+    <img src="https://quitanda.institutoedunova.org/wp-content/uploads/2023/11/preco-baixo.png" alt="Preço baixo" style="margin-top:36px" />
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-item">
+      <h3>Por que somente R$10?</h3>
+      <p>O valor de R$10 não é aleatório. <strong>Razão 01:</strong> O valor não se torna um obstáculo para ninguém. <strong>Razão 02:</strong> Proteção contra curiosos — afasta quem busca soluções gratuitas. Sem pegadinhas, sem letras miúdas.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Em quanto tempo recebo o acesso?</h3>
+      <p>Imediatamente. Logo após a aprovação do seu pagamento, você receberá no seu e-mail os dados de login e poderá começar seus estudos na hora.</p>
+    </div>
+    <div class="faq-item">
+      <h3>O pagamento é único?</h3>
+      <p>Sim! Pagamento único e acesso vitalício. Sem assinaturas ou cobranças recorrentes.</p>
+    </div>
+  </section>
+
+  <!-- GARANTIA -->
+  <div class="guarantee">
+    <img src="https://quitanda.institutoedunova.org/wp-content/uploads/2023/11/selo2.png" alt="Garantia" />
+    <h2>Clique no botão abaixo para garantir seu acesso com 89% off</h2>
+    <p>A proposta é simples e clara: o guia mais eficaz e completo que você já viu, por um valor especial que cabe no seu bolso.</p>
+    <a class="btn-cta" href="https://edunovaead.mycartpanda.com/ckt/vAz9vW">Liberar Guia Completo</a>
+    <img src="https://quitanda.institutoedunova.org/wp-content/uploads/2023/11/selos-2.png" alt="Selos de segurança" style="max-width:340px;width:100%;margin-top:8px" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><a href="#">Política de Privacidade</a> &nbsp;|&nbsp; <a href="#">Termos de Uso</a></p>
+    <p style="margin-top:8px">© Quitanda Artesanal — Instituto Edunova</p>
+  </footer>
+
+</body>
+</html>
